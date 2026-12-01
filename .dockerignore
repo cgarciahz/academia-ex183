@@ -1,0 +1,7 @@
+target/
+.idea/
+.netlify/
+.git/
+*.md
+deploy.ps1
+netlify.toml

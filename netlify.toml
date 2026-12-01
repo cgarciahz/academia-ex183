@@ -1,0 +1,9 @@
+[build]
+  command = ""
+  publish = "src/main/webapp"
+
+[[redirects]]
+  from = "/"
+  to = "/juegos.html"
+  status = 200
+  force = true

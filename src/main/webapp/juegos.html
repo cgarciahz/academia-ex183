@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aventura EX183 | Juegos para Memorizar Java EE 8</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="juegos/juegos.css">
+</head>
+<body>
+    <a href="#contenido-principal" class="skip-link visually-hidden">Saltar al contenido principal</a>
+
+    <!-- Región viva centralizada para lectores de pantalla -->
+    <div id="sr-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+    <header class="top-bar">
+        <div class="brand">
+            <div class="mascot-mini" aria-hidden="true">
+                <svg viewBox="0 0 64 64" width="48" height="48">
+                    <circle cx="32" cy="32" r="30" fill="#FFE066" stroke="#FF9F1C" stroke-width="3"/>
+                    <path d="M18 24 C16 14, 26 12, 28 20 Z" fill="#E63946"/>
+                    <path d="M46 24 C48 14, 38 12, 36 20 Z" fill="#E63946"/>
+                    <ellipse cx="32" cy="36" rx="18" ry="15" fill="#2EC4B6"/>
+                    <circle cx="25" cy="32" r="3.5" fill="#1D3557"/>
+                    <circle cx="39" cy="32" r="3.5" fill="#1D3557"/>
+                    <circle cx="26" cy="31" r="1.2" fill="#FFFFFF"/>
+                    <circle cx="40" cy="31" r="1.2" fill="#FFFFFF"/>
+                    <path d="M25 41 Q32 47 39 41" fill="none" stroke="#1D3557" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="20" cy="38" r="2.5" fill="#FF6B6B" opacity="0.6"/>
+                    <circle cx="44" cy="38" r="2.5" fill="#FF6B6B" opacity="0.6"/>
+                </svg>
+            </div>
+            <div>
+                <h1 class="app-title">Aventura EX183</h1>
+                <p class="app-subtitle">Aprende Java EE 8 jugando · Meta: 210+ / 300</p>
+            </div>
+        </div>
+
+        <div class="hud-stats" aria-label="Estadísticas de progreso">
+            <button type="button" id="btn-open-user" class="user-pill" aria-label="Cambiar o elegir usuario">
+                <span aria-hidden="true">👤</span>
+                <strong id="hud-username">Vicente</strong>
+                <span aria-hidden="true">▾</span>
+            </button>
+            <div class="stat-pill stat-score" title="Puntaje estimado del examen EX183">
+                <span aria-hidden="true">🎯</span>
+                <span><strong id="hud-score">0</strong>/300</span>
+            </div>
+            <div class="stat-pill stat-xp">
+                <span aria-hidden="true">⚡</span>
+                <span><strong id="hud-xp">0</strong> XP</span>
+            </div>
+            <div class="stat-pill stat-stars">
+                <span aria-hidden="true">⭐</span>
+                <strong id="hud-stars">0</strong>
+            </div>
+            <div class="stat-pill stat-streak">
+                <span aria-hidden="true">🔥</span>
+                <strong id="hud-streak">0</strong>
+            </div>
+            <span id="backend-badge" class="sync-badge sync-local">Modo Local</span>
+            <button type="button" id="btn-sound" class="icon-btn" aria-pressed="true" aria-label="Activar o silenciar sonidos">
+                <span aria-hidden="true" id="sound-icon">🔊</span>
+            </button>
+            <button type="button" id="btn-open-reset" class="icon-btn" aria-label="Reiniciar progreso">
+                <span aria-hidden="true">🔄</span>
+            </button>
+            <a href="index.html" class="lab-link">💬 Lab JMS</a>
+        </div>
+    </header>
+
+    <nav class="game-nav" aria-label="Modos de juego">
+        <button type="button" class="nav-pill active" data-view="map" aria-pressed="true">
+            <span aria-hidden="true">🗺️</span> Mi Mapa EX183
+        </button>
+        <button type="button" class="nav-pill" data-view="memory" aria-pressed="false">
+            <span aria-hidden="true">🃏</span> Parejas Mágicas
+        </button>
+        <button type="button" class="nav-pill" data-view="builder" aria-pressed="false">
+            <span aria-hidden="true">🧩</span> Arma el Código
+        </button>
+        <button type="button" class="nav-pill" data-view="quiz" aria-pressed="false">
+            <span aria-hidden="true">⚡</span> Caza Trampas
+        </button>
+        <button type="button" class="nav-pill nav-pill-code" data-view="codelab" aria-pressed="false">
+            <span aria-hidden="true">💻</span> Taller Java en Vivo
+        </button>
+        <button type="button" class="nav-pill nav-pill-jms" data-view="jmslab" aria-pressed="false">
+            <span aria-hidden="true">📬</span> Lab JMS Mágico
+        </button>
+        <button type="button" class="nav-pill nav-pill-exam" data-view="exam" aria-pressed="false">
+            <span aria-hidden="true">🏆</span> ¿Estoy Listo?
+        </button>
+        <button type="button" class="nav-pill nav-pill-rank" data-view="ranking" aria-pressed="false">
+            <span aria-hidden="true">🥇</span> Ranking y Fallos
+        </button>
+    </nav>
+
+    <main id="contenido-principal" tabindex="-1" class="main-container">
+        <!-- Mascota Javi con tip dinámico -->
+        <section class="javi-banner" aria-label="Consejo de Javi el Dragón">
+            <div class="javi-avatar" id="javi-avatar" aria-hidden="true">
+                <svg viewBox="0 0 80 80" width="68" height="68">
+                    <circle cx="40" cy="40" r="37" fill="#FFF3B0" stroke="#FFB703" stroke-width="4"/>
+                    <path d="M22 28 C18 14, 32 10, 34 22 Z" fill="#E63946"/>
+                    <path d="M58 28 C62 14, 48 10, 46 22 Z" fill="#E63946"/>
+                    <ellipse cx="40" cy="45" rx="23" ry="19" fill="#2EC4B6"/>
+                    <ellipse cx="40" cy="51" rx="14" ry="9" fill="#CBF3F0"/>
+                    <circle cx="31" cy="40" r="4.5" fill="#1D3557"/>
+                    <circle cx="49" cy="40" r="4.5" fill="#1D3557"/>
+                    <circle cx="32.5" cy="38.5" r="1.6" fill="#FFFFFF"/>
+                    <circle cx="50.5" cy="38.5" r="1.6" fill="#FFFFFF"/>
+                    <path d="M31 50 Q40 58 49 50" fill="none" stroke="#1D3557" stroke-width="3.5" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div class="javi-speech">
+                <strong class="javi-name">Javi el Dragón Java dice:</strong>
+                <p id="javi-message">¡Hola! Empezamos en 0% en las 7 islas del EX183 para dominar TODO desde cero: JPA Mapping, JPA Query, CDI, JMS, Bean Validation, REST y Security. ¡Vamos por 210+/300!</p>
+            </div>
+        </section>
+
+        <!-- VISTA 1: MAPA DE PROGRESO Y SEMÁFORO DE PREPARACIÓN -->
+        <section id="view-map" class="game-view active">
+            <div class="readiness-card">
+                <div class="readiness-top">
+                    <div>
+                        <span id="readiness-pill" class="readiness-pill pill-critical">🔴 Aún falta practicar</span>
+                        <h2>Tu Semáforo de Preparación EX183</h2>
+                        <p id="readiness-desc">Practica tus islas rojas y haz un simulacro para medir si ya superas los 210 puntos.</p>
+                    </div>
+                    <div class="score-dial">
+                        <div class="score-big"><span id="map-estimated-score">0</span><small>/300</small></div>
+                        <div class="score-compare">Inicio: 0 · Meta: 210</div>
+                    </div>
+                </div>
+
+                <div class="meter-wrapper" aria-label="Medidor de puntaje estimado">
+                    <div class="meter-track">
+                        <div id="meter-fill" class="meter-fill" style="width: 4%;"></div>
+                        <div class="meter-pass-line" style="left: 70%;" title="Puntaje mínimo aprobatorio: 210/300">
+                            <span>Meta 210</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <button type="button" class="btn-chunky btn-red" id="btn-rescue-mode">
+                        🌈 Entrenamiento Total (Las 7 Islas)
+                    </button>
+                    <button type="button" class="btn-chunky btn-purple" id="btn-go-exam">
+                        🏆 Hacer Simulacro EX183 Ahora
+                    </button>
+                </div>
+            </div>
+
+            <div class="section-header">
+                <h2>🏝️ Las 7 Islas del Examen EX183</h2>
+                <p>Toca cualquier isla para entrenar sus anotaciones y subir tu porcentaje.</p>
+            </div>
+
+            <div id="islands-grid" class="islands-grid"></div>
+
+            <div class="history-card">
+                <h2>📜 Historial de Simulacros</h2>
+                <div id="history-container">
+                    <p class="empty-msg">Todavía no has hecho un simulacro. ¡Juega un par de rondas y pon a prueba si ya estás listo!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- VISTA 2: JUEGO 1 - PAREJAS MÁGICAS (MEMORY MATCH) -->
+        <section id="view-memory" class="game-view" hidden>
+            <div class="game-panel">
+                <div class="panel-header">
+                    <div>
+                        <h2>🃏 Parejas Mágicas de Anotaciones</h2>
+                        <p>Voltea 2 cartas y une cada anotación de Java EE 8 con su superpoder.</p>
+                    </div>
+                    <div class="filter-bar">
+                        <label for="memory-topic">Tema:</label>
+                        <select id="memory-topic" class="kid-select">
+                            <option value="all">🌈 Todos los 7 temas</option>
+                            <option value="jpa-mapping">🏝️ JPA Mapping</option>
+                            <option value="jpa-query">🔎 JPA Query</option>
+                            <option value="cdi">🪄 CDI</option>
+                            <option value="messaging">📬 Messaging JMS</option>
+                            <option value="bean-validation">✅ Bean Validation</option>
+                            <option value="rest">🌐 REST JAX-RS</option>
+                            <option value="security">🛡️ Security</option>
+                        </select>
+                        <button type="button" id="btn-memory-restart" class="btn-chunky btn-blue btn-sm">🔀 Nuevas Cartas</button>
+                    </div>
+                </div>
+
+                <div class="mini-hud">
+                    <span>Parejas encontradas: <strong id="memory-pairs">0 / 6</strong></span>
+                    <span>Intentos: <strong id="memory-moves">0</strong></span>
+                </div>
+
+                <div id="memory-grid" class="memory-grid"></div>
+            </div>
+        </section>
+
+        <!-- VISTA 3: JUEGO 2 - ARMA EL CÓDIGO (FILL IN THE BLANKS) -->
+        <section id="view-builder" class="game-view" hidden>
+            <div class="game-panel">
+                <div class="panel-header">
+                    <div>
+                        <h2>🧩 Arma el Código Java EE 8</h2>
+                        <p>Toca las fichas de anotaciones en el orden correcto para completar el código del examen.</p>
+                    </div>
+                    <div class="filter-bar">
+                        <label for="builder-topic">Tema:</label>
+                        <select id="builder-topic" class="kid-select">
+                            <option value="all">🌈 Todos los 7 temas (20 retos)</option>
+                            <option value="jpa-mapping">🏝️ JPA Mapping</option>
+                            <option value="jpa-query">🔎 JPA Query</option>
+                            <option value="cdi">🪄 CDI</option>
+                            <option value="messaging">📬 Messaging JMS</option>
+                            <option value="bean-validation">✅ Bean Validation</option>
+                            <option value="rest">🌐 REST JAX-RS</option>
+                            <option value="security">🛡️ Security</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="builder-stage">
+                    <div class="challenge-meta">
+                        <span id="builder-domain-tag" class="domain-tag">JPA Mapping</span>
+                        <span id="builder-counter" class="counter-tag">Reto 1 de 10</span>
+                    </div>
+                    <h3 id="builder-prompt" class="challenge-title">Completa la entidad Employee</h3>
+                    <pre id="builder-code" class="code-board"></pre>
+
+                    <div class="tiles-area">
+                        <p class="tiles-label">Toca una ficha para llenar el siguiente hueco amarillo:</p>
+                        <div id="builder-tiles" class="tiles-grid"></div>
+                    </div>
+
+                    <div id="builder-feedback" class="feedback-box" hidden></div>
+
+                    <div class="builder-controls">
+                        <button type="button" id="btn-builder-clear" class="btn-chunky btn-yellow btn-sm">🧹 Limpiar huecos</button>
+                        <button type="button" id="btn-builder-check" class="btn-chunky btn-green btn-sm">✅ Comprobar Código</button>
+                        <button type="button" id="btn-builder-next" class="btn-chunky btn-blue btn-sm" hidden>➡️ Siguiente Reto</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VISTA 4: JUEGO 3 - CAZA TRAMPAS (SPEED QUIZ) -->
+        <section id="view-quiz" class="game-view" hidden>
+            <div class="game-panel">
+                <div class="panel-header">
+                    <div>
+                        <h2>⚡ Caza Trampas del EX183</h2>
+                        <p>¡Cuidado con los errores típicos donde la gente pierde puntos en Red Hat!</p>
+                    </div>
+                    <div class="filter-bar">
+                        <label for="quiz-topic">Tema:</label>
+                        <select id="quiz-topic" class="kid-select">
+                            <option value="all">🌈 Todos los 7 temas (70 preguntas)</option>
+                            <option value="jpa-mapping">🏝️ JPA Mapping</option>
+                            <option value="jpa-query">🔎 JPA Query</option>
+                            <option value="cdi">🪄 CDI</option>
+                            <option value="messaging">📬 Messaging JMS</option>
+                            <option value="bean-validation">✅ Bean Validation</option>
+                            <option value="rest">🌐 REST JAX-RS</option>
+                            <option value="security">🛡️ Security</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="quiz-stage">
+                    <div class="challenge-meta">
+                        <span id="quiz-domain-tag" class="domain-tag">CDI</span>
+                        <span id="quiz-combo" class="combo-tag">Combo x1</span>
+                    </div>
+                    <h3 id="quiz-question" class="challenge-title">Cargando pregunta...</h3>
+                    <pre id="quiz-snippet" class="code-board code-mini" hidden></pre>
+                    <div id="quiz-options" class="options-grid"></div>
+                    <div id="quiz-feedback" class="feedback-box" hidden></div>
+                    <div class="builder-controls">
+                        <button type="button" id="btn-quiz-next" class="btn-chunky btn-blue" hidden>➡️ Siguiente Pregunta</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VISTA 6: TALLER JAVA EN VIVO (COMPILACIÓN REAL CON JAVAC) -->
+        <section id="view-codelab" class="game-view" hidden>
+            <div class="game-panel">
+                <div class="panel-header">
+                    <div>
+                        <h2>💻 Taller Java EE 8 en Vivo (Compila con <code>javac</code>)</h2>
+                        <p>Completa los <code>// TODO</code> escribiendo código Java real, compila en el servidor y valida con pruebas automáticas.</p>
+                    </div>
+                    <div class="filter-bar">
+                        <label for="codelab-select">Mini-Proyecto:</label>
+                        <select id="codelab-select" class="kid-select"></select>
+                    </div>
+                </div>
+
+                <div class="codelab-layout">
+                    <div class="codelab-sidebar">
+                        <div class="todo-card">
+                            <span id="codelab-domain-tag" class="domain-tag">JPA Mapping</span>
+                            <h3 id="codelab-title" class="challenge-title" style="margin-top: 8px;">Cargando...</h3>
+                            <p id="codelab-desc" class="codelab-desc"></p>
+                            <h4 class="todo-heading">📝 Tus TODOs:</h4>
+                            <ul id="codelab-todos" class="todo-list"></ul>
+                        </div>
+
+                        <div id="codelab-results" class="results-card" hidden>
+                            <h4 id="codelab-result-heading">Resultado de compilación</h4>
+                            <ul id="codelab-checks" class="checks-list"></ul>
+                        </div>
+                    </div>
+
+                    <div class="codelab-editor-wrap">
+                        <div class="editor-topbar">
+                            <span id="codelab-filename" class="editor-filename">☕ EmployeeLab.java</span>
+                            <div class="editor-mini-btns">
+                                <button type="button" id="btn-codelab-reset" class="island-btn">↩️ Reiniciar TODOs</button>
+                                <button type="button" id="btn-codelab-solution" class="island-btn">👀 Ver Solución</button>
+                            </div>
+                        </div>
+                        <label for="codelab-editor" class="visually-hidden">Editor de código Java</label>
+                        <div class="code-editor-shell">
+                            <div id="codelab-gutter" class="code-gutter" aria-hidden="true">1</div>
+                            <div class="code-editor-stack">
+                                <pre id="codelab-highlight" class="code-highlight" aria-hidden="true"><code id="codelab-highlight-code"></code></pre>
+                                <textarea id="codelab-editor" class="code-editor" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+                            </div>
+                        </div>
+                        <div class="builder-controls" style="margin-top: 12px;">
+                            <button type="button" id="btn-codelab-run" class="btn-chunky btn-green">🔨 Compilar y Validar en Java Real</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VISTA 7: LABORATORIO INFANTIL JMS 2.0 EN VIVO -->
+        <section id="view-jmslab" class="game-view" hidden>
+            <div class="game-panel">
+                <div class="panel-header">
+                    <div>
+                        <h2>📬 Laboratorio Mágico JMS 2.0 + Custom Logger</h2>
+                        <p>Envía un mensaje real por la cola ActiveMQ Artemis y observa cómo el MDB (<code>ChatBotMDB</code>) responde asíncronamente.</p>
+                    </div>
+                    <button type="button" id="btn-jms-clear" class="btn-chunky btn-yellow btn-sm">🧹 Limpiar Cola</button>
+                </div>
+
+                <div class="jms-flow" aria-label="Flujo de mensajería JMS">
+                    <div class="jms-node">🧑 Tú<br><small>@Inject JMSContext</small></div>
+                    <span class="jms-arrow" aria-hidden="true">➡️</span>
+                    <div class="jms-node">📬 ChatInboundQueue<br><small>ActiveMQ Artemis</small></div>
+                    <span class="jms-arrow" aria-hidden="true">➡️</span>
+                    <div class="jms-node">🤖 RedBot MDB<br><small>@MessageDriven</small></div>
+                    <span class="jms-arrow" aria-hidden="true">➡️</span>
+                    <div class="jms-node">📋 Custom Logger<br><small>@ChatLogger CDI</small></div>
+                </div>
+
+                <div class="jms-chips">
+                    <button type="button" class="tile-btn jms-quick" data-msg="Hola RedBot">👋 Hola</button>
+                    <button type="button" class="tile-btn jms-quick" data-msg="Dame un tip de JPA Mapping">🏝️ Tip JPA</button>
+                    <button type="button" class="tile-btn jms-quick" data-msg="¿Cómo funciona el logger con CDI?">🪄 Tip CDI</button>
+                    <button type="button" class="tile-btn jms-quick" data-msg="Explícame JMS 2.0">📬 Tip JMS</button>
+                    <button type="button" class="tile-btn jms-quick" data-msg="¿Cuál es el estado del sistema?">🩺 Estado</button>
+                </div>
+
+                <div class="jms-grid">
+                    <div class="jms-box">
+                        <h3>💬 Mensajes (Productor → MDB)</h3>
+                        <div id="jms-chat-list" class="jms-scroll">
+                            <p class="empty-msg">Envía tu primer mensaje para ver trabajar a JMS 2.0 en vivo.</p>
+                        </div>
+                        <form id="jms-form" class="jms-input-row">
+                            <label for="jms-input" class="visually-hidden">Mensaje para la cola JMS</label>
+                            <input type="text" id="jms-input" class="kid-input" placeholder="Escribe un mensaje para RedBot..." required>
+                            <button type="submit" id="btn-jms-send" class="btn-chunky btn-blue btn-sm">🚀 Enviar</button>
+                        </form>
+                    </div>
+
+                    <div class="jms-box">
+                        <h3>📋 Auditoría en Vivo (@ChatLogger)</h3>
+                        <div id="jms-log-list" class="jms-scroll jms-terminal">
+                            <div class="log-muted">Esperando eventos de ChatCustomLogger...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VISTA 8: TABLA DE POSICIONES Y FALLOS POR USUARIO -->
+        <section id="view-ranking" class="game-view" hidden>
+            <div class="game-panel">
+                <div class="panel-header">
+                    <div>
+                        <h2>🥇 Tabla de Posiciones y Fallos EX183</h2>
+                        <p>Mira el avance de cada jugador, su puntaje estimado sobre 300 y exactamente en qué temas ha fallado.</p>
+                    </div>
+                    <div class="filter-bar">
+                        <button type="button" id="btn-ranking-switch" class="btn-chunky btn-yellow btn-sm">👤 Cambiar / Nuevo Usuario</button>
+                        <button type="button" id="btn-ranking-refresh" class="btn-chunky btn-blue btn-sm">🔄 Actualizar</button>
+                    </div>
+                </div>
+
+                <div id="ranking-container" class="ranking-list">
+                    <p class="empty-msg">Cargando tabla de posiciones...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- VISTA 5: SIMULACRO DE EVALUACIÓN EX183 -->
+        <section id="view-exam" class="game-view" hidden>
+            <div class="game-panel exam-panel">
+                <div id="exam-intro" class="exam-intro">
+                    <div class="exam-trophy" aria-hidden="true">🏆</div>
+                    <h2>Simulacro Oficial de Preparación EX183</h2>
+                    <p>Responderás <strong>21 preguntas equilibradas</strong> (3 por cada uno de los 7 objetivos oficiales del examen EX183).</p>
+                    <ul class="exam-rules">
+                        <li>🎯 Puntaje máximo: <strong>300 puntos</strong> (partiendo desde 0 en las 7 islas)</li>
+                        <li>✅ Mínimo para aprobar: <strong>210 puntos</strong></li>
+                        <li>🛡️ Margen recomendado para ir seguro: <strong>225+ puntos</strong> y ≥70% en cada isla</li>
+                    </ul>
+                    <button type="button" id="btn-start-exam" class="btn-chunky btn-purple">🚀 ¡Comenzar Simulacro!</button>
+                </div>
+
+                <div id="exam-active" hidden>
+                    <div class="exam-topbar">
+                        <span id="exam-progress-text" class="counter-tag">Pregunta 1 de 18</span>
+                        <span id="exam-domain-tag" class="domain-tag">JPA Mapping</span>
+                    </div>
+                    <progress id="exam-progress-bar" class="exam-progress" value="1" max="18"></progress>
+                    <h3 id="exam-question" class="challenge-title"></h3>
+                    <pre id="exam-snippet" class="code-board code-mini" hidden></pre>
+                    <div id="exam-options" class="options-grid"></div>
+                    <div id="exam-feedback" class="feedback-box" hidden></div>
+                    <div class="builder-controls">
+                        <button type="button" id="btn-exam-next" class="btn-chunky btn-purple" hidden>➡️ Siguiente</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>Hecho para conquistar el <strong>Red Hat EX183 (Java EE 8)</strong> · De 162 a 210+ jugando cada día ⭐</p>
+    </footer>
+
+    <!-- Modal nativo para seleccionar o crear usuario por nombre corto único (máx. 20 usuarios) -->
+    <dialog id="user-dialog" class="kid-dialog sync-dialog" closedby="any" aria-labelledby="user-dialog-title">
+        <h1 id="user-dialog-title" class="dialog-title">👤 Ingresa tu Nombre Corto</h1>
+        <p class="dialog-text">Tu nombre es el identificador único de tu sesión: guarda todo tu progreso, tus islas y fallos para continuar desde cualquier PC sin contraseñas.</p>
+
+        <form id="user-select-form" class="sync-section">
+            <label for="user-name-input" class="todo-heading">Escribe un nombre nuevo o el tuyo para continuar:</label>
+            <div class="sync-row">
+                <input type="text" id="user-name-input" class="kid-input" maxlength="20" placeholder="Ej. Vicente, Carlos, Ana..." required autofocus>
+                <button type="submit" class="btn-chunky btn-green btn-sm">🚀 Entrar / Continuar</button>
+            </div>
+            <div id="user-capacity-warning" class="feedback-box err" style="margin: 6px 0 0;" hidden></div>
+        </form>
+
+        <div class="sync-section">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                <h2>👥 Usuarios creados</h2>
+                <span id="user-capacity-badge" class="counter-tag">0 / 20 usuarios</span>
+            </div>
+            <p class="sync-hint">Toca cualquier usuario existente para cargar su sesión y seguir donde quedó:</p>
+            <div id="existing-users-list" class="user-chips">
+                <span class="empty-msg">Cargando usuarios...</span>
+            </div>
+        </div>
+
+        <form method="dialog" id="user-dialog-close-row" class="dialog-actions">
+            <button type="submit" value="close" class="btn-chunky btn-blue btn-sm">Cerrar</button>
+        </form>
+    </dialog>
+
+    <!-- Modal nativo de resultado de simulacro -->
+    <dialog id="exam-result-dialog" class="kid-dialog" closedby="any" aria-labelledby="exam-result-title">
+        <h1 id="exam-result-title" class="dialog-title">Resultado del Simulacro</h1>
+        <div id="exam-result-body" class="dialog-body"></div>
+        <form method="dialog" class="dialog-actions">
+            <button type="submit" value="map" class="btn-chunky btn-green" autofocus>🗺️ Ver mi Mapa</button>
+            <button type="submit" value="retry" class="btn-chunky btn-purple">🔄 Reintentar Simulacro</button>
+        </form>
+    </dialog>
+
+    <!-- Modal nativo de confirmación para reiniciar progreso -->
+    <dialog id="reset-dialog" class="kid-dialog" closedby="any" aria-labelledby="reset-dialog-title">
+        <h1 id="reset-dialog-title" class="dialog-title">¿Reiniciar tu progreso?</h1>
+        <p class="dialog-text">Volverás a tus puntajes iniciales del reporte EX183 (162/300) y se borrarán tus estrellas y simulacros guardados.</p>
+        <form method="dialog" class="dialog-actions">
+            <button type="submit" value="cancel" class="btn-chunky btn-blue" autofocus>Cancelar</button>
+            <button type="submit" value="confirm" class="btn-chunky btn-red">Sí, reiniciar</button>
+        </form>
+    </dialog>
+
+    <script src="juegos/juegos-data.js"></script>
+    <script src="juegos/juegos-app.js"></script>
+</body>
+</html>
